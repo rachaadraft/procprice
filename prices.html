@@ -104,6 +104,25 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color
 #tot{position:fixed;left:0;right:0;bottom:0;background:var(--band);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.15)}
 .tin{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #totv{font-size:24px;font-weight:700;line-height:1.2}#totn{font-size:13px;opacity:.85}.tl{font-size:13px;opacity:.85;text-align:right}
+.prb{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+#pr{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body>*:not(#pr){display:none!important}
+ #pr{display:block;color:#000;background:#fff;font:12pt/1.45 "IBM Plex Sans Thai","Sarabun","Tahoma",sans-serif}
+ #pr h1{font-size:18pt;margin:0 0 2pt}#pr h2{font-size:14pt;margin:12pt 0 6pt}
+ #pr .ph{font-size:10pt;color:#333;margin-bottom:10pt}
+ #pr table{width:100%;border-collapse:collapse}
+ #pr .pf td{padding:5pt 0;width:50%}
+ #pr .ln{display:inline-block;width:60%;border-bottom:1px dotted #000}
+ #pr .pt th,#pr .pt td{border:1px solid #555;padding:4pt 5pt;vertical-align:top;font-size:10.5pt}
+ #pr .pt th{background:#eee}
+ #pr .pt small{font-size:9pt;color:#333}
+ #pr .r{text-align:right;white-space:nowrap}
+ #pr tr{break-inside:avoid}
+ #pr .pn{font-size:10pt;margin:8pt 0 0;padding-left:16pt}
+ #pr .sg{margin-top:36pt}#pr .sg td{text-align:center;width:50%;padding-top:10pt}
+}
 @media(max-width:520px){.st{grid-template-columns:minmax(0,1fr)}.sp{flex-direction:row;justify-content:space-between;align-items:center;padding-left:34px}}
 @media(max-width:520px){.pv{font-size:18px}}
 </style>
@@ -112,6 +131,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color
  <div id="cnt"></div>
  <ul id="list"></ul>
 </main>
+<div id="pr"></div>
 <div id="tot" hidden><div class="wrap tin"><div><div id="totv"></div><div id="totn"></div></div><span class="tl">ยอดรวมประมาณการ</span></div></div>
 <footer><div class="wrap">ข้อมูลพิมพ์จากเอกสารแนบท้ายประกาศมหาวิทยาลัยเทคโนโลยีสุรนารี (ประกาศ ณ วันที่ 22 เมษายน 2568) แสดงเฉพาะราคาใหม่ หากรายการใดไม่มีราคาใหม่จะแสดงราคาเดิมแทนพร้อมป้ายกำกับ ควรตรวจสอบกับประกาศฉบับจริงก่อนใช้อ้างอิง แท็บชุดหัตถการจัดกลุ่มจากรายการในประกาศ (อัตราประชาชนทั่วไป) ยอดรวมเป็นค่าประมาณ ไม่รวมค่าแลปและขั้นตอนที่ไม่ระบุราคา</div></footer>
 
@@ -941,7 +961,7 @@ function drawPkDetail(){
   let h='<li class="pkd"><button class="back" id="back">‹ ชุดหัตถการทั้งหมด</button><h2>'+esc(p.n)+'</h2>';
   if(p.v)h+='<div class="vars">'+Object.keys(p.v).map(v=>'<button class="cat" data-v="'+esc(v)+'" aria-pressed="'+(v===pkVar)+'">'+esc(v)+'</button>').join('')+'</div>';
   if(p.note)h+='<p class="note">'+esc(p.note)+'</p>';
-  h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button></div><ol class="steps">';
+  h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button><button class="mini prb" id="prt">พิมพ์ / PDF</button></div><ol class="steps">';
   let tA=0,tB=0,lab=false,unk=0,n=0;
   st.forEach((s,i)=>{
     const sel=pkSel[i];let body='',price='',ks=[],unit=s.q;
@@ -972,6 +992,7 @@ $('list').addEventListener('click',e=>{
   const v=e.target.closest('[data-v]');if(v){pkVar=v.dataset.v;initSel(PK[pkOpen]);drawPk();return}
   const qb=e.target.closest('.qb');if(qb){const s=pkSel[qb.dataset.i];s.q=Math.max(1,Math.min(60,s.q+ +qb.dataset.d));drawPk();return}
   if(e.target.closest('#selMain')){initSel(PK[pkOpen]);drawPk();return}
+  if(e.target.closest('#prt')){pkPrint();return}
   if(e.target.closest('#selNone')){Object.values(pkSel).forEach(s=>s.on=false);drawPk();return}
 });
 $('list').addEventListener('change',e=>{
@@ -979,6 +1000,37 @@ $('list').addEventListener('change',e=>{
   if(t.type==='checkbox'){pkSel[t.dataset.i].on=t.checked;drawPk()}
   else if(t.classList.contains('osel')){const s=pkSel[t.dataset.i];s.opt=+t.value;s.q=1;s.on=true;drawPk()}
 });
+// ===== พิมพ์ใบประเมินค่าใช้จ่าย =====
+function pkPrintRows(){
+  const p=PK[pkOpen],st=stepsOf(p,pkVar),out=[];
+  st.forEach((s,i)=>{const sel=pkSel[i];if(!sel.on)return;
+    if(s.lab){out.push({n:'ค่าแลปทันตกรรม',d:'คิดตามใบแจ้งแลป',ref:'DT201',u:'คิดตามจริง',q:'',t:'คิดตามจริง',v:null});return}
+    let ks,n,d='',unit=s.q;
+    if(s.recall){ks=[RECALL_KEY];n='Recall / ติดตามผล (ค่าตรวจ)';unit=unit||'ครั้ง'}
+    else if(s.one){const o=s.o[sel.opt];ks=optKeys(o);unit=o.q;n=s.one;d=optName(o)}
+    else{ks=[s.k];n=s.l||K[s.k].name;if(s.l)d=K[s.k].name}
+    let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});
+    const ref=ks.map(k=>'ข้อ '+(K[k].no||'-')+(K[k].code?' '+K[k].code:'')).join(' + ');
+    const qn=unit?sel.q:1;
+    out.push({n,d,ref,u:ok?fmtR(a,b):(ks.length===1&&K[ks[0]].price?K[ks[0]].price:'ไม่ระบุ'),q:unit?qn+' '+unit:'1',t:ok?fmtR(a*qn,b*qn):'ไม่ระบุ',v:ok?[a*qn,b*qn]:null,old:ks.some(k=>K[k].old)});
+  });
+  return out;
+}
+function pkPrint(){
+  const p=PK[pkOpen],rows=pkPrintRows();
+  let A=0,B=0,lab=false,unk=false;rows.forEach(r=>{if(r.v){A+=r.v[0];B+=r.v[1]}else if(r.t==='คิดตามจริง')lab=true;else unk=true});
+  const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  const line='<span class="ln"></span>';
+  $('pr').innerHTML='<h1>ใบประเมินค่าใช้จ่ายทันตกรรม</h1><div class="ph">โรงพยาบาลมหาวิทยาลัยเทคโนโลยีสุรนารี · อ้างอิงอัตราค่าบริการทันตกรรมสำหรับประชาชนทั่วไป พ.ศ. 2568</div>'+
+  '<table class="pf"><tr><td>ชื่อผู้ป่วย '+line+'</td><td>HN '+line+'</td></tr><tr><td colspan="2">ซี่ฟัน / ตำแหน่ง '+line+'</td></tr><tr><td>ทันตแพทย์ '+line+'</td><td>วันที่ '+esc(today)+'</td></tr></table>'+
+  '<h2>'+esc(p.n)+(pkVar?' — '+esc(pkVar):'')+'</h2>'+
+  (rows.length?'<table class="pt"><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
+  rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
+  '</tbody><tfoot><tr><td colspan="5" class="r"><b>ยอดรวมประมาณการ</b></td><td class="r"><b>'+(A||B?fmtR(A,B):'-')+'</b></td></tr></tfoot></table>':'<p>ยังไม่ได้เลือกขั้นตอน</p>')+
+  '<ul class="pn">'+(lab?'<li>ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</li>':'')+(unk?'<li>ขั้นตอนที่ไม่ระบุราคาในประกาศ ไม่ได้รวมในยอด</li>':'')+'<li>ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</li></ul>'+
+  '<table class="sg"><tr><td>ลงชื่อ '+line+'<br>ทันตแพทย์</td><td>ลงชื่อ '+line+'<br>ผู้ป่วย / ผู้แทน</td></tr></table>';
+  try{window.print()}catch(e){}
+}
 drawCats();draw();
 }
 </script>
