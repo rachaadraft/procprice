@@ -34,6 +34,26 @@ input:focus{outline:3px solid #bfdbfe!important;outline-offset:0!important;borde
 button{background:#1d4ed8!important;border-radius:8px!important;font-weight:600!important}
 button:focus-visible{outline:3px solid #bfdbfe!important}
 </style>
+<style id="dark-auto">
+/* Dark mode D1 Slate: ตามการตั้งค่าเครื่อง เฉพาะหน้าจอ ไม่กระทบใบพิมพ์ */
+@media screen and (prefers-color-scheme:dark){
+:root,:root[data-theme]{color-scheme:dark!important;--bg:#0f172a!important;--ink:#e2e8f0!important;--mut:#94a3b8!important;--pri:#60a5fa!important;--band:#60a5fa!important;--card:#1e293b!important;--line:#334155!important;--acc:#60a5fa!important}
+html,body{background:#0f172a!important;color:#e2e8f0!important}
+header{background:#0f172a!important}
+.tab[aria-selected=true],.cat[aria-pressed=true],.note{background:rgba(96,165,250,.14)!important}
+.cat{color:#e2e8f0!important;opacity:.85}.cat[aria-pressed=true]{opacity:1;color:#60a5fa!important}
+.sbox input,input,textarea{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}
+.sbox input:focus{outline-color:rgba(96,165,250,.35)!important}
+#go,.prb{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+#out{background:#1e293b!important}
+.mini,button.q,.qb{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}
+#tot{background:#172036!important;border-top-color:#334155!important;box-shadow:0 -4px 16px rgba(0,0,0,.4)!important}
+footer{color:#94a3b8!important}
+mark{background:#854d0e!important;color:#fff!important}
+.card,.pk,.item,li{border-color:#334155!important}
+input[type=checkbox]{accent-color:#60a5fa}
+}
+</style>
 </head>
 <body>
 <form class="card" id="f">
