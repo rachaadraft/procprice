@@ -977,7 +977,7 @@ function drawPkDetail(){
   let h='<li class="pkd"><button class="back" id="back">‹ ชุดหัตถการทั้งหมด</button><h2>'+esc(p.n)+'</h2>';
   if(p.v)h+='<div class="vars">'+Object.keys(p.v).map(v=>'<button class="cat" data-v="'+esc(v)+'" aria-pressed="'+(v===pkVar)+'">'+esc(v)+'</button>').join('')+'</div>';
   if(p.note)h+='<p class="note">'+esc(p.note)+'</p>';
-  h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button><button class="mini prb" id="prt">พิมพ์ / PDF</button></div><div class="pti"><label>ชื่อผู้ป่วย<input id="ptn" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptName)+'"></label><label>HN<input id="pth" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptHN)+'"></label><label class="ptw">ซี่ฟัน / ตำแหน่ง<input id="ptt" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptTooth)+'"></label></div><ol class="steps">';
+  h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button><button class="mini prb" id="prt">พิมพ์ / PDF</button></div><div class="pti"><label>ชื่อผู้ป่วย<input id="ptn" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptName)+'"></label><label>HN<input id="pth" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptHN)+'"></label><label class="ptw">หัตถการ<input id="ptt" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptTooth)+'"></label></div><ol class="steps">';
   st.forEach((s,i)=>{
     const sel=pkSel[i];let body='',price='',ks=[],unit=s.q;
     if(s.lab){body='<b>ค่าแลปทันตกรรม</b><small>คิดตามใบแจ้งแลป (DT201)</small>';price='<span class="na">'+LABTXT+'</span>';if(sel.on)lab=true}
@@ -1051,7 +1051,7 @@ function pkPrint(){
   const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
   const line='<span class="ln"></span>';
   $('pr').innerHTML='<h1>ใบประเมินค่าใช้จ่ายทันตกรรม</h1><div class="ph">อ้างอิงอัตราค่าบริการทันตกรรมสำหรับประชาชนทั่วไป พ.ศ. 2568 โรงพยาบาลมหาวิทยาลัยเทคโนโลยีสุรนารี</div>'+
-  '<table class="pf"><tr><td>'+fld('ชื่อผู้ป่วย',ptName)+'</td><td>'+fld('HN',ptHN)+'</td></tr><tr><td colspan="2" class="full">'+fld('ซี่ฟัน / ตำแหน่ง',ptTooth)+'</td></tr><tr><td>แพทย์เจ้าของไข้: <b>'+esc(DENTIST)+'</b></td><td>วันที่: <b>'+esc(today)+'</b></td></tr></table>'+
+  '<table class="pf"><tr><td>'+fld('ชื่อผู้ป่วย',ptName)+'</td><td>'+fld('HN',ptHN)+'</td></tr><tr><td colspan="2" class="full">'+fld('หัตถการ',ptTooth)+'</td></tr><tr><td>แพทย์เจ้าของไข้: <b>'+esc(DENTIST)+'</b></td><td>วันที่: <b>'+esc(today)+'</b></td></tr></table>'+
   '<h2>'+esc(p.n)+(pkVar?' — '+esc(pkVar):'')+'</h2>'+
   (rows.length?'<table class="pt"><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
