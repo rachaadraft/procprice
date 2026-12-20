@@ -971,7 +971,7 @@ function optKeys(o){return [].concat(o.k)}
 function optName(o){return o.l||optKeys(o).map(k=>K[k]?K[k].name:k).join(' + ')}
 function optPrice(o){const ks=optKeys(o);let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k]&&K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});return ok?[a,b]:null}
 function codeLine(ks){return ks.map(k=>{const r=K[k];return r?'ข้อ '+esc(r.no||'-')+(r.code?' · '+esc(r.code):''):''}).join(' + ')}
-function qtyHtml(i,unit){const v=pkSel[i].q;return '<span class="qty"><button class="qb" data-i="'+i+'" data-d="-1" aria-label="ลด">−</button><span>'+v+' '+esc(unit)+'</span><button class="qb" data-i="'+i+'" data-d="1" aria-label="เพิ่ม">+</button></span>'}
+function qtyHtml(i,unit){const v=pkSel[i].q;return '<span class="qty"><button class="qb" data-i="'+i+'" data-d="-1" aria-label="ลด">−</button><span>'+v+(unit?' '+esc(unit):'')+'</span><button class="qb" data-i="'+i+'" data-d="1" aria-label="เพิ่ม">+</button></span>'}
 function drawPkDetail(){
   const p=PK[pkOpen],st=stepsOf(p,pkVar);
   let h='<li class="pkd"><button class="back" id="back">‹ ชุดหัตถการทั้งหมด</button><h2>'+esc(p.n)+'</h2>';
@@ -987,7 +987,7 @@ function drawPkDetail(){
       const v=optPrice(o);price=v?fmtR(v[0],v[1])+' <small>บาท</small>':(ks.length===1?priceTag(K[ks[0]]):'<span class="na">ไม่ระบุ</span>')}
     else{const r=K[s.k];ks=[s.k];body='<b>'+esc(s.l||r.name)+'</b><small>ข้อ '+esc(r.no||'-')+(r.code?' · '+esc(r.code):'')+(s.l?' · '+esc(r.name):'')+'</small>';price=priceTag(r)}
     if(!s.lab&&ks.length&&!ks.every(k=>pr(K[k].price)))price='<span class="mpw"><input class="mp" data-i="'+i+'" type="number" inputmode="numeric" min="0" step="1" placeholder="กรอกราคา" aria-label="กรอกราคา" value="'+(sel.mp||'')+'"> <small>บาท</small></span>';
-    h+='<li class="st'+(sel.on?' on':'')+(s.x?' ex':'')+'"><label class="ck"><input type="checkbox" data-i="'+i+'"'+(sel.on?' checked':'')+'><span class="sb">'+body+(s.x?'<em>ค่าเสริม / ทำเมื่อจำเป็น</em>':'')+'</span></label><div class="sp"><span>'+price+'</span>'+(unit&&sel.on&&ks.length?qtyHtml(i,unit):'')+'</div></li>';
+    h+='<li class="st'+(sel.on?' on':'')+(s.x?' ex':'')+'"><label class="ck"><input type="checkbox" data-i="'+i+'"'+(sel.on?' checked':'')+'><span class="sb">'+body+(s.x?'<em>ค่าเสริม / ทำเมื่อจำเป็น</em>':'')+'</span></label><div class="sp"><span>'+price+'</span>'+(sel.on&&ks.length?qtyHtml(i,unit||''):'')+'</div></li>';
   });
   h+='</ol></li>';
   $('list').innerHTML=h;
@@ -1039,9 +1039,9 @@ function pkPrintRows(){
     else{ks=[s.k];n=s.l||K[s.k].name;if(s.l)d=K[s.k].name}
     let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});
     const ref=ks.map(k=>'ข้อ '+(K[k].no||'-')+(K[k].code?' '+K[k].code:'')).join(' + ');
-    const qn=unit?sel.q:1;
+    const qn=sel.q;
     if(!ok&&sel.mp>0){ok=true;a=b=sel.mp}
-    out.push({n,d,ref,u:ok?fmtR(a,b):'',q:unit?qn+' '+unit:'1',t:ok?fmtR(a*qn,b*qn):'',v:ok?[a*qn,b*qn]:null,old:ks.some(k=>K[k].old)});
+    out.push({n,d,ref,u:ok?fmtR(a,b):'',q:unit?qn+' '+unit:String(qn),t:ok?fmtR(a*qn,b*qn):'',v:ok?[a*qn,b*qn]:null,old:ks.some(k=>K[k].old)});
   });
   return out;
 }
