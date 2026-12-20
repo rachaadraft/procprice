@@ -48,6 +48,7 @@ header p{margin:0;opacity:.85;font-size:15px}
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t1" data-s="1" aria-selected="true">ประชาชนทั่วไป</button>
    <button class="tab" role="tab" id="t2" data-s="2" aria-selected="false">นักศึกษาทันตแพทย์</button>
+   <button class="tab" role="tab" id="t3" data-s="3" aria-selected="false">ชุดหัตถการ</button>
   </div>
   <form class="sbox" id="sf" role="search">
    <div class="sin">
@@ -78,6 +79,32 @@ header p{margin:0;opacity:.85;font-size:15px}
 mark{background:light-dark(#ffe1d9,#5a2a22);color:inherit;border-radius:3px}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color:var(--mut)}
+.pk{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.pk>span:first-child{display:flex;flex-direction:column;gap:2px}
+.pkn{font-weight:600;font-size:17px}.chev{font-size:26px;color:var(--pri)}
+.pkd h2{font-size:24px;line-height:1.2;margin:8px 0 10px}
+.back{background:none;border:0;color:var(--pri);font:inherit;font-weight:600;padding:8px 0;min-height:44px;cursor:pointer}
+.vars{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.note{background:var(--card);border-left:4px solid var(--acc);padding:10px 12px;margin:0 0 10px;font-size:14px;border-radius:0 8px 8px 0}
+.tools{display:flex;gap:8px;margin:6px 0 4px}
+.mini{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.steps{list-style:none;margin:0;padding:0 0 120px;counter-reset:s}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line);opacity:.55}
+.st.on{opacity:1}
+.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pri)}
+.sb{display:flex;flex-direction:column;gap:3px}
+.sb b{font-weight:600}.sb small{font-size:13px;color:var(--mut)}
+.sb em{font-style:normal;font-size:12px;color:var(--acc);font-weight:600}
+.osel{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sp{text-align:right;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sp small{font-weight:400;color:var(--mut);font-size:13px}
+.qty{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px}
+.qb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+#tot{position:fixed;left:0;right:0;bottom:0;background:var(--band);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+.tin{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#totv{font-size:24px;font-weight:700;line-height:1.2}#totn{font-size:13px;opacity:.85}.tl{font-size:13px;opacity:.85;text-align:right}
+@media(max-width:520px){.st{grid-template-columns:minmax(0,1fr)}.sp{flex-direction:row;justify-content:space-between;align-items:center;padding-left:34px}}
 @media(max-width:520px){.pv{font-size:18px}}
 </style>
 <main class="wrap">
@@ -85,7 +112,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color
  <div id="cnt"></div>
  <ul id="list"></ul>
 </main>
-<footer><div class="wrap">ข้อมูลพิมพ์จากเอกสารแนบท้ายประกาศมหาวิทยาลัยเทคโนโลยีสุรนารี (ประกาศ ณ วันที่ 22 เมษายน 2568) แสดงเฉพาะราคาใหม่ หากรายการใดไม่มีราคาใหม่จะแสดงราคาเดิมแทนพร้อมป้ายกำกับ ควรตรวจสอบกับประกาศฉบับจริงก่อนใช้อ้างอิง</div></footer>
+<div id="tot" hidden><div class="wrap tin"><div><div id="totv"></div><div id="totn"></div></div><span class="tl">ยอดรวมประมาณการ</span></div></div>
+<footer><div class="wrap">ข้อมูลพิมพ์จากเอกสารแนบท้ายประกาศมหาวิทยาลัยเทคโนโลยีสุรนารี (ประกาศ ณ วันที่ 22 เมษายน 2568) แสดงเฉพาะราคาใหม่ หากรายการใดไม่มีราคาใหม่จะแสดงราคาเดิมแทนพร้อมป้ายกำกับ ควรตรวจสอบกับประกาศฉบับจริงก่อนใช้อ้างอิง แท็บชุดหัตถการจัดกลุ่มจากรายการในประกาศ (อัตราประชาชนทั่วไป) ยอดรวมเป็นค่าประมาณ ไม่รวมค่าแลปและขั้นตอนที่ไม่ระบุราคา</div></footer>
 
 <script>
 {
@@ -710,9 +738,130 @@ const S2=`#ตรวจ / ภาพรังสี
 110|D60102|ล้างแผล ที่ทำมาจากนอกสำนักวิชา||20
 111|D60103|Biopsy||200`;
 
+// ===== ชุดหัตถการ: อ้างอิงลำดับรายการในส่วนที่ 1 (ประชาชนทั่วไป) =====
+// ขั้นตอน: 'เลข' | {k,l?,q?(หน่วย),x?(ค่าเสริม ไม่ติ๊กไว้ก่อน)} | {one:'หัวข้อ',o:[{k:'เลข'|[...],l?,q?}],x?} | {lab:1} | {recall:1}
+// key ซ้ำในประกาศ: 113.2, 113.3, 130.2 ; แถวไม่มีเลขหลังข้อ 35 = 35b
+const XR={k:'443',l:'X-ray ฟิล์มในช่องปาก (periapical/bitewing)',q:'ฟิล์ม'};
+const RC={recall:1}, LAB={lab:1};
+const PK=[
+// ---------- ตรวจ / ป้องกัน ----------
+{g:'ตรวจ / ป้องกัน',n:'ตรวจฟันและถ่ายภาพรังสี',s:['1','2',XR,{k:'445',x:1},{k:'447',x:1},{k:'3',x:1}]},
+{g:'ตรวจ / ป้องกัน',n:'ขูดหินปูน',s:[{one:'ขูดหินน้ำลาย',o:[{k:'226'},{k:'227'},{k:'228'},{k:'229'}]},{k:'443',l:'X-ray ฟิล์มในช่องปาก',q:'ฟิล์ม',x:1},RC]},
+// ---------- อุดฟัน ----------
+{g:'อุดฟัน',n:'อุดฟัน',s:[{one:'วัสดุและจำนวนด้าน',o:[{k:'5'},{k:'6'},{k:'7'},{k:'8'},{k:'403'},{k:'10'},{k:'11'},{k:'12'},{k:'13'},{k:'404'}]},{k:'9',x:1},{k:'14',x:1},{k:'15',x:1},{k:'4',x:1},{...XR,x:1}]},
+{g:'อุดฟัน',n:'อุดฟันปิดช่องว่าง (diastema)',s:[{k:'17',q:'ช่อง'}]},
+// ---------- รักษารากฟัน ----------
+{g:'รักษารากฟัน',n:'รักษารากฟันหน้า',note:'เลือกรูปแบบคิดค่ารักษาคลองรากได้ 1 แบบ แบบเหมาต่อซี่ หรือแบบแยกครั้ง (OC, LT, MI, Med ครั้งที่ 1 + FRC ครั้งที่ 2) ตามที่ประกาศกำหนด',s:[
+ '165','166',
+ {one:'ค่ารักษาคลองรากฟัน',o:[{k:'169'},{k:'170'},{k:'173'},{k:'174'},{k:'175'},{k:['171','172'],l:'แยกครั้ง: OC, LT, MI, Med ครั้งที่ 1 + FRC ครั้งที่ 2'},{k:['176','177'],l:'แยกครั้ง ยากเป็นพิเศษ (เฉพาะทาง): ครั้งที่ 1 + FRC ครั้งที่ 2 (ข้อ 177)'},{k:['176','225'],l:'แยกครั้ง ยากเป็นพิเศษ (เฉพาะทาง): ครั้งที่ 1 + FRC ครั้งที่ 2 (ข้อ 225)'}]},
+ {k:'4',l:'อุดฟันชั่วคราวระหว่างนัด',q:'ครั้ง'},XR,{k:'217',x:1},
+ {k:'204',x:1},{k:'206',x:1},{k:'207',q:'คลอง',x:1},{k:'203',x:1},{k:'218',x:1},{k:'221',x:1},RC]},
+{g:'รักษารากฟัน',n:'รักษารากฟันกรามน้อย',note:'ข้อ 178 รวมค่าเอ็นโดดอนต์บำบัดฉุกเฉินแล้ว (กรณีทันตแพทย์คนเดียวกัน)',s:[
+ '165','167',
+ {one:'ค่ารักษาคลองรากฟัน',o:[{k:'178'},{k:'179'},{k:['180','181'],l:'1 คลองราก แยกครั้ง: ครั้งที่ 1 + FRC ครั้งที่ 2'},{k:'182'},{k:['183','184'],l:'2 คลองราก แยกครั้ง: ครั้งที่ 1 + FRC ครั้งที่ 2'},{k:'185'},{k:['186','187'],l:'2 คลองราก/ยากเป็นพิเศษ แยกครั้ง: ครั้งที่ 1 + FRC'}]},
+ {k:'4',l:'อุดฟันชั่วคราวระหว่างนัด',q:'ครั้ง'},XR,{k:'217',x:1},
+ {k:'204',x:1},{k:'206',x:1},{k:'207',q:'คลอง',x:1},{k:'203',x:1},{k:'219',x:1},{k:'221',x:1},RC]},
+{g:'รักษารากฟัน',n:'รักษารากฟันกราม',s:[
+ '165','168',
+ {one:'ค่ารักษาคลองรากฟัน',o:[{k:'188'},{k:['189','190'],l:'1-3 คลองราก (refer) แยกครั้ง: ครั้งที่ 1 + FRC'},{k:'191'},{k:['192','193'],l:'1-3 คลองราก (เฉพาะทางตลอด) แยกครั้ง: ครั้งที่ 1 + FRC'},{k:'194'},{k:['195','196'],l:'4 คลองรากขึ้นไป (refer) แยกครั้ง: ครั้งที่ 1 + FRC'},{k:'197'},{k:['198','199'],l:'4 คลองราก/ยากเป็นพิเศษ แยกครั้ง: ครั้งที่ 1 + FRC'}]},
+ {k:'4',l:'อุดฟันชั่วคราวระหว่างนัด',q:'ครั้ง'},XR,{k:'217',x:1},
+ {k:'204',x:1},{k:'206',x:1},{k:'207',q:'คลอง',x:1},{k:'203',x:1},{k:'220',x:1},{k:'221',x:1},RC]},
+{g:'รักษารากฟัน',n:'Pulpotomy ฟันแท้',s:[{one:'ตำแหน่งฟัน',o:[{k:'200'},{k:'201'},{k:'202'}]},{k:'203',x:1},{k:'4',x:1},XR,RC]},
+{g:'รักษารากฟัน',n:'ผ่าตัดปลายรากฟัน',s:[{one:'ชนิดการผ่าตัด',o:[{k:'209'},{k:'210',q:'ราก'},{k:'211'},{k:'212'},{k:'213'},{k:'214'}]},{k:'215',x:1},XR,RC]},
+{g:'รักษารากฟัน',n:'ฟันปลายรากเปิด / Regenerative',s:[{one:'วิธีรักษา',o:[{k:'216',q:'ครั้ง'},{k:'208'},{k:'222'},{k:'223'},{k:'224'}]},{k:'203',x:1},XR,RC]},
+// ---------- ปริทันต์ ----------
+{g:'ปริทันต์',n:'รักษาโรคปริทันต์ (เกลารากฟัน)',s:['260',{one:'เกลารากฟัน',o:[{k:'231',q:'quadrant'},{k:'232',q:'quadrant'},{k:'233',q:'ซี่'},{k:'230',q:'ซี่'}]},XR,{k:'445',x:1},{k:'262',x:1},{k:'263',q:'ซี่',x:1},{k:'261',l:'ติดตามผล/ขูดหินน้ำลายทุก 3 เดือน หลังศัลยกรรมปริทันต์',x:1},RC]},
+{g:'ปริทันต์',n:'ศัลยกรรมปริทันต์ (เปิดเหงือก / แต่งกระดูก)',s:[{k:'234'},{k:'235',q:'ซี่',x:1},{k:'236',x:1},{k:'237',q:'ซี่',x:1},{k:'238',x:1},{k:'239',x:1},{k:'251',x:1},{k:'253',x:1},{k:'256'},XR,{k:'261',x:1},RC]},
+{g:'ปริทันต์',n:'เพิ่มความยาวตัวฟัน (Crown lengthening)',s:['240',{k:'241',q:'ซี่',x:1},'256',XR,RC]},
+{g:'ปริทันต์',n:'ปลูกเหงือก / ปิดเหงือกร่น',s:[{one:'วิธีปลูกเหงือก',o:[{k:'245'},{k:'247'},{k:'249'},{k:'250',q:'ซี่'},{k:'243'},{k:'242'}]},{k:'246',q:'ซี่',x:1},{k:'248',q:'ซี่',x:1},'256',RC]},
+{g:'ปริทันต์',n:'ตัดแต่งเหงือก (Gingivectomy)',s:['257',{k:'258',q:'ซี่',x:1},{k:'244',x:1},'256',RC]},
+{g:'ปริทันต์',n:'เฝือกฟัน (Periodontal splint)',s:['254',{k:'255',q:'ตำแหน่ง',x:1},XR]},
+// ---------- ครอบฟัน / สะพานฟัน ----------
+{g:'ครอบฟัน / สะพานฟัน',n:'ครอบฟันแท้',note:'ครอบฟันคิดได้ 2 แบบที่ยอดเท่ากัน แบบเหมาต่อซี่ (ข้อ 113) หรือแยก 2 ขั้นตอน (กรอแต่งฟัน + ยึดครอบฟัน) ค่าแลปซึ่งขึ้นกับวัสดุ (โลหะ, PFM, เซรามิก) คิดตามจริง',s:[
+ {k:'20',x:1},{k:'21',x:1},
+ {one:'เดือยฟัน (ถ้าต้องทำ)',x:1,o:[{k:'117'},{k:['130','130.2'],l:'เดือยฟันโลหะเหวี่ยง: Preparation, impression + Insert, fix'}]},{k:'118',q:'ราก',x:1},
+ {one:'ค่าครอบฟัน',o:[{k:'113',l:'เหมาต่อซี่'},{k:['113.2','113.3'],l:'แยกขั้นตอน: กรอแต่งฟัน + ยึดครอบฟัน'}]},
+ {k:'138',x:1},LAB,XR,{k:'129',x:1},{k:'128',x:1},RC]},
+{g:'ครอบฟัน / สะพานฟัน',n:'Inlay / Onlay',s:[{one:'ชนิด',o:[{k:'119'},{k:'120'},{k:'121'},{k:'122'}]},LAB,XR,RC]},
+{g:'ครอบฟัน / สะพานฟัน',n:'สะพานฟันติดแน่น',s:[{k:'20',x:1},{one:'ขนาดสะพานฟัน',o:[{k:'114'},{k:'115'},{k:'116'}]},LAB,XR,{k:'129',q:'ซี่',x:1},RC]},
+{g:'ครอบฟัน / สะพานฟัน',n:'วีเนียร์',s:[{k:'20',x:1},{one:'ชนิดวีเนียร์',o:[{k:'139',q:'ซี่'},{k:'140',q:'ซี่'},{k:'141',q:'ซี่'}]},LAB,RC]},
+{g:'ครอบฟัน / สะพานฟัน',n:'ยึดครอบฟัน / ซ่อม porcelain',s:[{one:'งาน',o:[{k:'132'},{k:'133'},{k:'137',q:'ซี่'}]}]},
+// ---------- ฟันปลอม ----------
+{g:'ฟันปลอม',n:'ฟันเทียมบางส่วนถอดได้ ฐานพลาสติก',v:{
+ 'บน 1-2 ซี่':['46','47','48',LAB,RC],
+ 'บน 3-5 ซี่':['49','50','51',LAB,RC],
+ 'บน 6-8 ซี่':['52','54','53','55','56',LAB,RC],
+ 'บน 9-13 ซี่':['57','58','59','60',LAB,RC],
+ 'ล่าง 1-2 ซี่':['61','62','63',LAB,RC],
+ 'ล่าง 3-5 ซี่':['64','65','66',LAB,RC],
+ 'ล่าง 6-8 ซี่':['67','69','68','70','71',LAB,RC],
+ 'ล่าง 9-13 ซี่':['72','74','73','75','76',LAB,RC]},
+ more:[{k:'20',x:1},{k:'131',q:'ตะขอ',x:1}]},
+{g:'ฟันปลอม',n:'ฟันเทียมบางส่วนถอดได้ ฐานโลหะ',v:{
+ 'บน 1-3 ซี่':['85',{k:'89',q:'ด้าน'},'86','88','87',LAB,RC],
+ 'บน 4-5 ซี่':['90',{k:'89',q:'ด้าน'},'91','88','92',LAB,RC],
+ 'บน 6-8 ซี่':['93',{k:'89',q:'ด้าน'},'94','88','95',LAB,RC],
+ 'บน 9-13 ซี่':['96',{k:'89',q:'ด้าน'},'97','88','98',LAB,RC],
+ 'ล่าง 1-3 ซี่':['99',{k:'103',q:'ด้าน'},'100','102','101',LAB,RC],
+ 'ล่าง 4-5 ซี่':['104',{k:'103',q:'ด้าน'},'105','102','106',LAB,RC],
+ 'ล่าง 6-8 ซี่':['107',{k:'103',q:'ด้าน'},'108','102','109',LAB,RC],
+ 'ล่าง 9-13 ซี่':['110',{k:'103',q:'ด้าน'},'111','102','112',LAB,RC]},
+ more:[{k:'20',x:1},{k:'22',x:1},{k:'131',q:'ตะขอ',x:1}]},
+{g:'ฟันปลอม',n:'ฟันเทียมทั้งปาก (Complete denture)',note:'ประกาศมีทั้งราคาเหมาต่อชิ้น (ข้อ 30, ฐานโลหะ) และราคาแยกขั้นตอน (ข้อ 31-35) เลือกได้ 1 แบบ',s:[
+ {one:'รูปแบบคิดราคา',o:[{k:['31','32','33','34','35'],l:'แยกขั้นตอน: พิมพ์ปากขั้นต้น + แต่งขอบ/พิมพ์ปากสุดท้าย + ลองแท่นกัด + ลองฟัน + ใส่ฟัน'},{k:'30',q:'ชิ้น'},{k:'35b',q:'ชิ้น'}]},LAB,RC]},
+{g:'ฟันปลอม',n:'ฟันเทียมครึ่งปาก (Single denture)',s:['36','37','38','39','40',LAB,RC]},
+{g:'ฟันปลอม',n:'ฟันเทียมทับฟัน (Overlay / Overdenture)',v:{
+ 'บน':['79','80','81',LAB,RC],'ล่าง':['82','83','84',LAB,RC]},
+ more:[{k:'41',x:1},{k:'42',x:1},{k:'43',x:1}]},
+{g:'ฟันปลอม',n:'สะพานฟันถอดได้',s:['77','78',LAB,RC]},
+{g:'ฟันปลอม',n:'ซ่อม / เสริม / เติมฟันปลอม',s:[{k:'123',x:1},{k:'124',q:'ซี่',x:1},{k:'125',x:1},{k:'126',q:'ซี่',x:1},{k:'127',q:'ซี่',x:1},{k:'134',x:1},{k:'142',x:1},{k:'143',x:1},{k:'135',x:1},{k:'144',x:1},{k:'136',x:1},{...LAB,x:1}]},
+// ---------- รากเทียม ----------
+{g:'รากเทียม',n:'รากฟันเทียม 1 ซี่',v:{
+ 'Korean brand':['412','406',{k:'413',x:1},'407','408',LAB,XR,'425'],
+ 'Europe brand':['412','409',{k:'413',x:1},'410','411',LAB,XR,'425']},
+ more:[{k:'445',x:1},{k:'418',x:1},{k:'419',x:1},{k:'420',x:1},{k:'421',x:1},{k:'422',x:1},{k:'423',x:1},{k:'432',x:1},{k:'424',x:1},{k:'277',x:1}]},
+{g:'รากเทียม',n:'Implant overdenture (อุปกรณ์ยึด)',s:['44','45',LAB,RC]},
+{g:'รากเทียม',n:'รักษาโรครอบรากเทียม',s:[{one:'งาน',o:[{k:'430',q:'ซี่'},{k:'431',q:'ซี่'}]},{k:'432',x:1},XR,RC]},
+// ---------- ถอนฟัน / ศัลยกรรม ----------
+{g:'ถอนฟัน / ศัลยกรรม',n:'ถอนฟัน',s:[{one:'ชนิดการถอน',o:[{k:'279'},{k:'280'}]},XR,{k:'272',x:1},{k:'274',x:1},{k:'276',x:1},RC]},
+{g:'ถอนฟัน / ศัลยกรรม',n:'ผ่าฟันคุด',s:[{one:'ลักษณะฟันคุด',o:[{k:'282'},{k:'283'},{k:'284'}]},{k:'445',l:'X-ray Panoramic'},{...XR,x:1},{k:'272',x:1},{k:'274',x:1},RC]},
+// ---------- ทันตกรรมเด็ก ----------
+{g:'ทันตกรรมเด็ก',n:'ป้องกันฟันผุในเด็ก',s:[{one:'ฟลูออไรด์',o:[{k:'330'},{k:'331'}]},{k:'328',q:'ซี่',x:1},{k:'340',q:'ซี่',x:1},{...XR,x:1}]},
+{g:'ทันตกรรมเด็ก',n:'ถอนฟันน้ำนม',s:[{k:'329',q:'ซี่'},{...XR,x:1},{k:'346',x:1},{k:'347',q:'ชั่วโมง',x:1}]},
+{g:'ทันตกรรมเด็ก',n:'รักษาประสาทฟันน้ำนม + ครอบฟัน',s:[{one:'รักษาประสาทฟัน',o:[{k:'332'},{k:'333'},{k:'334'}]},{one:'ครอบฟันน้ำนม',x:1,o:[{k:'335'},{k:'336'},{k:'337'}]},XR,{k:'346',x:1},{k:'347',q:'ชั่วโมง',x:1},RC]},
+{g:'ทันตกรรมเด็ก',n:'อุปกรณ์คงสภาพช่องว่างฟัน',s:['338',{one:'ชนิดอุปกรณ์',o:[{k:'339'},{k:'342'},{k:'343'},{k:'344',q:'ซี่'}]},{k:'345',q:'ซี่',x:1},LAB,RC]},
+// ---------- จัดฟัน ----------
+{g:'จัดฟัน',n:'จัดฟันติดแน่น แบบโลหะ',note:'ประกาศมีรายการงวดชำระ (ข้อ 352-357) แยกจากค่าติดเครื่องมือ (ข้อ 351) แต่ไม่ได้ระบุว่ารวมกันหรือไม่ งวดชำระจึงยังไม่ได้ติ๊กไว้',s:[
+ '348','349',{k:'445',l:'X-ray Panoramic'},{k:'447',l:'X-ray Cephalometry'},'351',
+ {k:'352',q:'งวด',x:1},{k:'353',q:'งวด',x:1},{k:'354',x:1},'374',
+ {k:'360',x:1},{k:'361',x:1},{k:'362',q:'ตัว',x:1},{k:'363',q:'ครั้ง',x:1},{k:'373',q:'ตัว',x:1},{k:'359',q:'ครั้ง',x:1},{k:'376',x:1}]},
+{g:'จัดฟัน',n:'จัดฟันแบบใส (Invisalign / SPARK / Angle)',note:'มีทั้งราคาเหมารวม retainer และราคาแบ่งชำระรายเดือน ราคาแบ่งชำระจึงยังไม่ได้ติ๊กไว้',s:[
+ '348','349',{k:'445',l:'X-ray Panoramic'},{k:'447',l:'X-ray Cephalometry'},
+ {one:'ค่ารักษาเหมารวม retainer',o:[{k:'364'},{k:'382'}]},
+ {k:'365',x:1},{k:'366',q:'เดือน',x:1},{k:'383',x:1},{k:'384',q:'เดือน',x:1},{k:'373',q:'ตัว',x:1}]},
+{g:'จัดฟัน',n:'จัดฟันติดแน่นด้านลิ้น (Lingual)',s:['348','349',{k:'445',l:'X-ray Panoramic'},{k:'447',l:'X-ray Cephalometry'},'367',{k:'368',q:'เดือน',x:1},{k:'369',q:'เดือน',x:1}]},
+{g:'จัดฟัน',n:'จัดฟันแบบถอดได้',s:['348','349',{k:'445',l:'X-ray Panoramic',x:1},{one:'ค่ารักษา',o:[{k:'370',q:'ครั้ง'},{k:'371',q:'ครั้ง'},{k:'385'}]},'372',{k:'374',x:1}]},
+{g:'จัดฟัน',n:'ผ่าตัดขากรรไกรเพื่อการจัดฟัน',s:[{one:'ตำแหน่งผ่าตัด',o:[{k:'378'},{k:'379'},{k:'380'}]},{k:'381',q:'ชิ้น'},{k:'449',x:1},{k:'450',x:1},{k:'447',x:1}]},
+{g:'จัดฟัน',n:'Retainer / Minor tooth movement',s:[{one:'งาน',o:[{k:'374'},{k:'350'}]}]},
+// ---------- ความงาม / อื่น ๆ ----------
+{g:'ฟอกสีฟัน / เสียวฟัน',n:'ฟอกสีฟันในคลินิก',s:[{one:'ระบบ',o:[{k:'387',q:'visit'},{k:'388',q:'visit'}]},RC]},
+{g:'ฟอกสีฟัน / เสียวฟัน',n:'ฟอกสีฟันที่บ้าน',s:[{one:'รูปแบบ',o:[{k:'19'},{k:['386','389'],l:'ถาดฟอกสีฟัน + น้ำยาระบบ Zoom'},{k:['386','390'],l:'ถาดฟอกสีฟัน + น้ำยาระบบ Cool Light'}]},RC]},
+{g:'ฟอกสีฟัน / เสียวฟัน',n:'ฟอกสีฟันที่รักษารากแล้ว (Internal bleaching)',note:'เก็บได้ไม่เกิน 3 ครั้ง',s:[{one:'รายการ',o:[{k:'18',q:'ครั้ง'},{k:'405',q:'ครั้ง'}]},XR]},
+{g:'ฟอกสีฟัน / เสียวฟัน',n:'รักษาอาการเสียวฟัน',s:[{one:'สารที่ใช้',o:[{k:'391',q:'ซี่'},{k:'392',q:'ซี่'}]}]},
+{g:'ฟอกสีฟัน / เสียวฟัน',n:'Microabrasion / Resin infiltration',s:[{one:'งาน',o:[{k:'433',q:'ซี่'},{k:'434',q:'ซี่'},{k:'435',q:'ซี่'}]}]},
+// ---------- บดเคี้ยว ----------
+{g:'บดเคี้ยว / TMD / นอนกรน',n:'TMD + เฝือกสบฟัน',s:[{one:'ตรวจวินิจฉัย',o:[{k:'152'},{k:'160'},{k:'161'},{k:'162'}]},'150',LAB,{k:'151',q:'ครั้ง'},{k:'153',x:1},{k:'154',x:1},{k:'155',x:1},{k:'158',x:1},{k:'157',x:1},{k:'159',x:1},{k:'445',x:1},{k:'164',q:'ครั้ง'}]},
+{g:'บดเคี้ยว / TMD / นอนกรน',n:'แก้ไขการสบฟัน',s:[{one:'ขอบเขต',o:[{k:'145',q:'ตำแหน่ง'},{k:'146',q:'quadrant'},{k:'147'},{k:'148'}]},{k:'164',x:1}]},
+{g:'บดเคี้ยว / TMD / นอนกรน',n:'เครื่องมือบำบัดการนอนกรน',s:['163','156',LAB,{k:'151',q:'ครั้ง',x:1},{k:'164',q:'ครั้ง'}]},
+{g:'บดเคี้ยว / TMD / นอนกรน',n:'Athletic mouthguard',s:['149',LAB]},
+// ---------- ผู้ป่วยเฉพาะ ----------
+{g:'ผู้ป่วยเฉพาะกลุ่ม',n:'ผู้ป่วยฉายรังสีใบหน้าและลำคอ / ผู้สูงอายุ',s:['393',{k:'394',q:'ครั้ง'},{k:'226',x:1},RC]},
+{g:'ผู้ป่วยเฉพาะกลุ่ม',n:'Obturator / Maxillofacial prosthesis',s:[{one:'ชนิด',o:[{k:'436'},{k:'437'},{k:'438'},{k:'440'},{k:'441'},{k:'442'}]},{k:'439',x:1},LAB,RC]},
+];
+
 const blank=v=>!v||v==='ไม่ระบุ'||v==='-';
 function parse(txt,sec){
-  const out=[],cats=[];let cat='',sub='';
+  const out=[],cats=[];let cat='',sub='',prev='';const seen={};
   for(const ln of txt.split('\n')){
     if(ln[0]==='#'){cat=ln.slice(1);cats.push(cat);sub='';continue}
     if(ln[0]==='@'){sub=ln.slice(1);continue}
@@ -721,7 +870,8 @@ function parse(txt,sec){
     if(sec===1){
       if(!blank(b))price=b;else if(!blank(a)){price=a;old=true}else price='';
     }else price=blank(b)?'':b;
-    out.push({no,code,name,sub,cat,price,old,cgd:sec===2?a:'',k:(no+' '+code+' '+name+' '+sub+' '+cat).toLowerCase()});
+    let key=no||prev+'b';seen[key]=(seen[key]||0)+1;if(seen[key]>1)key+='.'+seen[key];if(no)prev=no;
+    out.push({key,no,code,name,sub,cat,price,old,cgd:sec===2?a:'',k:(no+' '+code+' '+name+' '+sub+' '+cat).toLowerCase()});
   }
   return {rows:out,cats};
 }
@@ -740,19 +890,95 @@ function priceHtml(r){
   return '<div class="pv">'+esc(r.price)+(num?'<small>บาท</small>':'')+'</div>'+(r.old?'<div class="tag">ราคาเดิม (ไม่มีราคาใหม่)</div>':'');
 }
 function draw(){
+  if(sec==='3'){drawPk();return}
+  $('tot').hidden=true;
   const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const rows=D[sec].rows.filter(r=>(!cat||r.cat===cat)&&terms.every(t=>r.k.includes(t)));
   $('cnt').textContent=(q.trim()?'ผลการค้นหา “'+q.trim()+'”: ':'')+'พบ '+rows.length+' รายการ'+(sec==='1'?' · แสดงราคาใหม่':' · อัตราสำหรับนักศึกษาทันตแพทย์');
     if(!rows.length){$('list').innerHTML='<li class="empty">ไม่พบรายการที่ตรงกับคำค้น ลองพิมพ์คำอื่น หรือเลือก “ทุกหมวด”</li>';return}
   $('list').innerHTML=rows.map(r=>'<li class="it"><div class="nm">'+(r.sub?'<div class="sub">'+hl(r.sub,terms)+'</div>':'')+hl(r.name,terms)+'</div><div class="pr">'+priceHtml(r)+'</div><div class="meta">'+(r.no?'<span>ลำดับ '+esc(r.no)+'</span>':'')+(r.code?'<span class="code">'+hl(r.code,terms)+'</span>':'')+(r.cgd?'<span>รหัสกรมบัญชีกลาง '+esc(r.cgd)+'</span>':'')+(!cat?'<span>'+esc(r.cat)+'</span>':'')+'</div></li>').join('');
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{sec=b.dataset.s;cat='';document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));drawCats();draw()}));
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;drawCats();draw()});
-$('sf').addEventListener('submit',e=>{e.preventDefault();q=$('q').value;$('q').blur();draw()});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{sec=b.dataset.s;cat='';pkOpen=null;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));drawCats();draw()}));
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;pkOpen=null;drawCats();draw()});
+$('sf').addEventListener('submit',e=>{e.preventDefault();q=$('q').value;pkOpen=null;$('q').blur();draw()});
 $('q').addEventListener('input',()=>{$('clr').style.display=$('q').value?'block':'none'});
-$('clr').addEventListener('click',()=>{q='';$('q').value='';$('clr').style.display='none';$('q').focus();draw()});
+$('clr').addEventListener('click',()=>{q='';pkOpen=null;$('q').value='';$('clr').style.display='none';$('q').focus();draw()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',D[sec].rows.map(r=>({'ลำดับ':r.no,'รหัส':r.code,'รายการ':(r.sub?r.sub+' – ':'')+r.name,'ราคา (บาท)':r.price||'ไม่ระบุ','หมวด':r.cat}))));
 $('out').addEventListener('click',()=>{try{sessionStorage.removeItem('auth')}catch(e){}location.replace('index.html')});
+// ===== ชุดหัตถการ: UI =====
+const K={};D[1].rows.forEach(r=>{K[r.key]=r});
+const LABTXT='คิดตามจริง', RECALL_KEY='2';
+const pr=s=>{if(!s)return null;const t=s.replace(/,/g,'');const m=t.match(/^(\d+)(?:-(\d+))?$/);return m?[+m[1],+(m[2]||m[1])]:null};
+const fmt=n=>n.toLocaleString('en-US');
+const fmtR=(a,b)=>a===b?fmt(a):fmt(a)+'–'+fmt(b);
+const norm=s=>typeof s==='string'?{k:s}:s;
+function stepsOf(p,v){return (p.v?p.v[v]:p.s).concat(p.more||[]).map(norm)}
+D[3]={cats:[...new Set(PK.map(p=>p.g))],rows:[]};
+let pkOpen=null,pkVar='',pkSel={};
+function pkKeyText(p){let ks=[];const all=p.v?Object.values(p.v).flat().concat(p.more||[]):p.s.concat(p.more||[]);
+  all.map(norm).forEach(s=>{if(s.k)ks.push(s.k);if(s.o)s.o.forEach(o=>ks=ks.concat(o.k))});
+  return (p.n+' '+p.g+' '+(p.note||'')+' '+(p.v?Object.keys(p.v).join(' '):'')+' '+ks.map(k=>K[k]?K[k].name+' '+K[k].code:'').join(' ')).toLowerCase()}
+PK.forEach(p=>p.t=pkKeyText(p));
+function itemLine(k){const r=K[k];return r}
+function priceTag(r){if(!r)return '';if(!r.price)return '<span class="na">ไม่ระบุ</span>';return esc(r.price)+(/[ก-๙A-Za-z]/.test(r.price)?'':' <small>บาท</small>')+(r.old?'<div class="tag">ราคาเดิม (ไม่มีราคาใหม่)</div>':'')}
+function initSel(p){pkSel={};stepsOf(p,pkVar).forEach((s,i)=>{if(s.one)pkSel[i]={on:!s.x,opt:0,q:1};else pkSel[i]={on:!s.x,q:1}})}
+function drawPkList(){
+  const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const list=PK.filter(p=>(!cat||p.g===cat)&&terms.every(t=>p.t.includes(t)));
+  const nm=p=>terms.length&&terms.every(t=>(p.n+' '+p.g).toLowerCase().includes(t))?0:1;
+  list.sort((x,y)=>nm(x)-nm(y));
+  $('cnt').textContent=(q.trim()?'ผลการค้นหา “'+q.trim()+'”: ':'')+'พบ '+list.length+' ชุดหัตถการ · กดเพื่อดูขั้นตอนและราคา';
+  if(!list.length){$('list').innerHTML='<li class="empty">ไม่พบชุดหัตถการที่ตรงกับคำค้น</li>';return}
+  $('list').innerHTML=list.map(p=>'<li><button class="pk" data-i="'+PK.indexOf(p)+'"><span><span class="pkn">'+hl(p.n,terms)+'</span><span class="meta">'+esc(p.g)+(p.v?' · '+Object.keys(p.v).length+' แบบย่อย':'')+'</span></span><span class="chev">›</span></button></li>').join('');
+}
+function optKeys(o){return [].concat(o.k)}
+function optName(o){return o.l||optKeys(o).map(k=>K[k]?K[k].name:k).join(' + ')}
+function optPrice(o){const ks=optKeys(o);let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k]&&K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});return ok?[a,b]:null}
+function codeLine(ks){return ks.map(k=>{const r=K[k];return r?'ข้อ '+esc(r.no||'-')+(r.code?' · '+esc(r.code):''):''}).join(' + ')}
+function qtyHtml(i,unit){const v=pkSel[i].q;return '<span class="qty"><button class="qb" data-i="'+i+'" data-d="-1" aria-label="ลด">−</button><span>'+v+' '+esc(unit)+'</span><button class="qb" data-i="'+i+'" data-d="1" aria-label="เพิ่ม">+</button></span>'}
+function drawPkDetail(){
+  const p=PK[pkOpen],st=stepsOf(p,pkVar);
+  let h='<li class="pkd"><button class="back" id="back">‹ ชุดหัตถการทั้งหมด</button><h2>'+esc(p.n)+'</h2>';
+  if(p.v)h+='<div class="vars">'+Object.keys(p.v).map(v=>'<button class="cat" data-v="'+esc(v)+'" aria-pressed="'+(v===pkVar)+'">'+esc(v)+'</button>').join('')+'</div>';
+  if(p.note)h+='<p class="note">'+esc(p.note)+'</p>';
+  h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button></div><ol class="steps">';
+  let tA=0,tB=0,lab=false,unk=0,n=0;
+  st.forEach((s,i)=>{
+    const sel=pkSel[i];let body='',price='',ks=[],unit=s.q;
+    if(s.lab){body='<b>ค่าแลปทันตกรรม</b><small>คิดตามใบแจ้งแลป (DT201)</small>';price='<span class="na">'+LABTXT+'</span>';if(sel.on)lab=true}
+    else if(s.recall){const r=K[RECALL_KEY];body='<b>Recall / ติดตามผล</b><small>ค่าตรวจ · ข้อ '+esc(r.no)+' · '+esc(r.code)+' '+esc(r.name)+'</small>';price=priceTag(r);ks=[RECALL_KEY];unit=unit||'ครั้ง'}
+    else if(s.one){const o=s.o[sel.opt];unit=o.q;ks=optKeys(o);
+      body='<b>'+esc(s.one)+'</b><select class="osel" data-i="'+i+'" aria-label="'+esc(s.one)+'">'+s.o.map((o,j)=>{const v=optPrice(o);return '<option value="'+j+'"'+(j===sel.opt?' selected':'')+'>'+esc(optName(o))+(v?' — '+fmtR(v[0],v[1])+' บาท':'')+'</option>'}).join('')+'</select><small>'+codeLine(ks)+'</small>';
+      const v=optPrice(o);price=v?fmtR(v[0],v[1])+' <small>บาท</small>':(ks.length===1?priceTag(K[ks[0]]):'<span class="na">ไม่ระบุ</span>')}
+    else{const r=K[s.k];ks=[s.k];body='<b>'+esc(s.l||r.name)+'</b><small>ข้อ '+esc(r.no||'-')+(r.code?' · '+esc(r.code):'')+(s.l?' · '+esc(r.name):'')+'</small>';price=priceTag(r)}
+    if(sel.on&&ks.length){n++;let okAll=true,a=0,b=0;ks.forEach(k=>{const v=pr(K[k].price);if(v){a+=v[0];b+=v[1]}else okAll=false});
+      if(okAll){tA+=a*sel.q;tB+=b*sel.q}else unk++}
+    if(sel.on&&s.lab)n++;
+    h+='<li class="st'+(sel.on?' on':'')+(s.x?' ex':'')+'"><label class="ck"><input type="checkbox" data-i="'+i+'"'+(sel.on?' checked':'')+'><span class="sb">'+body+(s.x?'<em>ค่าเสริม / ทำเมื่อจำเป็น</em>':'')+'</span></label><div class="sp"><span>'+price+'</span>'+(unit&&sel.on&&ks.length?qtyHtml(i,unit):'')+'</div></li>';
+  });
+  h+='</ol></li>';
+  $('list').innerHTML=h;
+  $('cnt').textContent='';
+  $('tot').hidden=false;
+  $('totv').textContent=n?(tA||tB?fmtR(tA,tB)+' บาท':'—'):'ยังไม่ได้เลือกขั้นตอน';
+  $('totn').textContent=n?'เลือก '+n+' ขั้นตอน'+(lab?' · + ค่าแลปตามจริง':'')+(unk?' · มี '+unk+' ขั้นตอนไม่ระบุราคา (ไม่รวมในยอด)':''):'';
+}
+function drawPk(){$('tot').hidden=true;if(pkOpen===null)drawPkList();else drawPkDetail()}
+function openPk(i){pkOpen=i;const p=PK[i];pkVar=p.v?Object.keys(p.v)[0]:'';initSel(p);drawPk();scrollTo({top:$('cats').offsetTop-8})}
+$('list').addEventListener('click',e=>{
+  if(sec!=='3')return;
+  const b=e.target.closest('.pk');if(b){openPk(+b.dataset.i);return}
+  if(e.target.closest('#back')){pkOpen=null;drawPk();return}
+  const v=e.target.closest('[data-v]');if(v){pkVar=v.dataset.v;initSel(PK[pkOpen]);drawPk();return}
+  const qb=e.target.closest('.qb');if(qb){const s=pkSel[qb.dataset.i];s.q=Math.max(1,Math.min(60,s.q+ +qb.dataset.d));drawPk();return}
+  if(e.target.closest('#selMain')){initSel(PK[pkOpen]);drawPk();return}
+  if(e.target.closest('#selNone')){Object.values(pkSel).forEach(s=>s.on=false);drawPk();return}
+});
+$('list').addEventListener('change',e=>{
+  if(sec!=='3')return;const t=e.target;
+  if(t.type==='checkbox'){pkSel[t.dataset.i].on=t.checked;drawPk()}
+  else if(t.classList.contains('osel')){const s=pkSel[t.dataset.i];s.opt=+t.value;s.q=1;s.on=true;drawPk()}
+});
 drawCats();draw();
 }
 </script>
