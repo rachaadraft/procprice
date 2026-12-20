@@ -1060,7 +1060,7 @@ function pkPrint(){
   (rows.length?'<table class="pt"><colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
   '</tbody><tfoot><tr><td colspan="5" class="r"><b>ยอดรวมประมาณการ</b></td><td class="r"><b>'+(A||B?fmtR(A,B):'-')+'</b></td></tr></tfoot></table>':'<p>ยังไม่ได้เลือกขั้นตอน</p>')+
-  (lab?'<div class="pe">ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</div>':'')+'<div class="pe">ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</div>'+
+  (lab?'<div class="pe">ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</div>':'')+'<div class="pe">ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</div><div class="pe">ไม่รวมค่าบริการเรียกเก็บจากโรงพยาบาล กรณีเข้ารับบริการในคลินิกบริการนอกเวลา 150 บาท ต่อครั้ง</div>'+
   '<table class="sg"><tr><td>ลงชื่อ '+line+'<br>('+esc(DENTIST)+')<br>ทันตแพทย์</td><td>ลงชื่อ '+line+'<br>ผู้ป่วย / ผู้แทน</td></tr></table>';
   const go=()=>{try{window.print()}catch(e){}};
   try{Promise.race([Promise.all(['16pt PrintSarabun','bold 16pt PrintSarabun'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).then(go,go)}catch(e){go()}
