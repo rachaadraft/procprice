@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b1f);--ink:light-dark(#10242a,#e8f1f2);--mut:light-dark(#5a6e73,#9fb3b7);--pri:light-dark(#0b5563,#7fd0dc);--band:light-dark(#0b5563,#0a3d47);--card:light-dark(#f3f7f8,#14272c);--line:light-dark(#dce6e8,#24393f);--acc:#ff6f59}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -20,6 +20,41 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="theme-e">
+/* ธีม E: พื้นขาว แถบหมวดด้านซ้าย สีน้ำเงิน — เปลี่ยนเฉพาะหน้าจอ ไม่กระทบใบพิมพ์ */
+:root,:root[data-theme]{color-scheme:light!important}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+.tab{white-space:nowrap;flex:none}
+mark{background:#fff3bf!important;color:inherit}
+/* E แถบหมวดด้านซ้าย */
+:root,:root[data-theme]{--bg:#fff!important;--ink:#111827!important;--mut:#6b7280!important;--pri:#1d4ed8!important;--band:#1d4ed8!important;--card:#f9fafb!important;--line:#e5e7eb!important;--acc:#1d4ed8!important}
+body{font-family:Anuphan,system-ui,sans-serif!important}
+header{background:#fff!important;color:var(--ink)!important;padding:20px 0 0!important;border-bottom:1px solid var(--line)}
+h1{font-size:26px!important;font-weight:600!important}
+header p{color:var(--mut)!important;opacity:1!important;font-size:14px!important}
+#out{border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:8px!important}
+.tabs{gap:6px!important;margin-top:14px!important}
+.tab{border:0!important;border-radius:8px 8px 0 0!important;background:none!important;color:var(--mut)!important;padding:10px 14px!important;font-weight:500}
+.tab[aria-selected=true]{color:var(--pri)!important;background:#eff6ff!important;box-shadow:inset 0 -2px 0 var(--pri)}
+header .wrap,footer .wrap,#tot .wrap{max-width:1180px!important}
+main.wrap{max-width:1180px!important;display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:36px;padding-top:24px}
+#cats{grid-column:1;grid-row:1/5;flex-direction:column!important;overflow:visible!important;padding:0!important;gap:2px!important;align-self:start;position:sticky;top:12px}
+#cats::before{content:'หมวด';font-size:12px;color:var(--mut);font-weight:600;padding:0 12px 8px}
+.cat{border:0!important;background:none!important;border-radius:8px!important;text-align:left;white-space:normal!important;padding:8px 12px!important;font-size:14px!important;color:#374151!important;min-height:36px!important}
+.cat[aria-pressed=true]{background:#eff6ff!important;color:var(--pri)!important;font-weight:600}
+#cnt,#list{grid-column:2}
+.pv{font-size:17px!important;font-weight:600!important}
+.code{color:var(--pri)!important}
+.note{background:#eff6ff!important;border-left-color:var(--pri)!important}
+.mini{border-radius:8px!important}.prb{background:var(--pri)!important;border-color:var(--pri)!important}.mp{border-color:var(--pri)!important}
+#tot{background:#fff!important;color:var(--ink)!important;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.05)!important}
+#totv{color:var(--pri)}#totn,.tl{color:var(--mut)!important;opacity:1!important}
+@media(max-width:800px){main.wrap{display:block}#cats{flex-direction:row!important;overflow-x:auto!important;position:static;padding:12px 0!important}#cats::before{display:none}.cat{border:1px solid var(--line)!important;white-space:nowrap!important}}
+.sbox input{border:1px solid #d1d5db!important;border-radius:8px!important;background:#fff!important}
+.sbox input:focus{outline:3px solid #bfdbfe!important;outline-offset:0!important;border-color:var(--pri)!important}
+#go{background:var(--pri)!important;border-radius:8px!important}
+.sbox{padding-bottom:16px}
 </style>
 </head>
 <body>
