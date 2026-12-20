@@ -88,7 +88,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color
 .note{background:var(--card);border-left:4px solid var(--acc);padding:10px 12px;margin:0 0 10px;font-size:14px;border-radius:0 8px 8px 0}
 .tools{display:flex;gap:8px;margin:6px 0 4px}
 .mini{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.steps{list-style:none;margin:0;padding:0 0 120px;counter-reset:s}
+.steps{list-style:none;margin:0;padding:0 0 24px;counter-reset:s}
+body.hastot{padding-bottom:calc(var(--toth,96px) + 16px)}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line);opacity:.55}
 .st.on{opacity:1}
 .ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
@@ -919,7 +920,7 @@ function priceHtml(r){
 }
 function draw(){
   if(sec==='3'){drawPk();return}
-  $('tot').hidden=true;
+  $('tot').hidden=true;document.body.classList.remove('hastot');
   const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const rows=D[sec].rows.filter(r=>(!cat||r.cat===cat)&&terms.every(t=>r.k.includes(t)));
   $('cnt').textContent=(q.trim()?'ผลการค้นหา “'+q.trim()+'”: ':'')+'พบ '+rows.length+' รายการ'+(sec==='1'?' · แสดงราคาใหม่':' · อัตราสำหรับนักศึกษาทันตแพทย์');
@@ -984,9 +985,10 @@ function drawPkDetail(){
   h+='</ol></li>';
   $('list').innerHTML=h;
   $('cnt').textContent='';
-  $('tot').hidden=false;
+  $('tot').hidden=false;document.body.classList.add('hastot');
   pkTot();
 }
+function pkTotH(){try{document.body.style.setProperty('--toth',$('tot').offsetHeight+'px')}catch(e){}}
 function pkTot(){
   const st=stepsOf(PK[pkOpen],pkVar);let tA=0,tB=0,lab=false,miss=0,n=0;
   st.forEach((s,i)=>{const sel=pkSel[i];if(!sel.on)return;n++;
@@ -995,9 +997,10 @@ function pkTot(){
     let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});
     if(ok){tA+=a*sel.q;tB+=b*sel.q}else if(sel.mp>0){tA+=sel.mp*sel.q;tB+=sel.mp*sel.q}else miss++});
   $('totv').textContent=n?(tA||tB?fmtR(tA,tB)+' บาท':'—'):'ยังไม่ได้เลือกขั้นตอน';
+  setTimeout(pkTotH,0);
   $('totn').textContent=n?'เลือก '+n+' ขั้นตอน'+(lab?' · + ค่าแลปตามจริง':'')+(miss?' · ยังไม่ได้กรอกราคา '+miss+' ขั้นตอน':''):'';
 }
-function drawPk(){$('tot').hidden=true;if(pkOpen===null)drawPkList();else drawPkDetail()}
+function drawPk(){$('tot').hidden=true;document.body.classList.remove('hastot');if(pkOpen===null)drawPkList();else drawPkDetail()}
 function openPk(i){pkOpen=i;const p=PK[i];pkVar=p.v?Object.keys(p.v)[0]:'';initSel(p);drawPk();scrollTo({top:$('cats').offsetTop-8})}
 $('list').addEventListener('click',e=>{
   if(sec!=='3')return;
