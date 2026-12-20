@@ -113,18 +113,20 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color
 @media print{
  @page{size:A4;margin:14mm}
  body>*:not(#pr){display:none!important}
- #pr{display:block;color:#000;background:#fff;font:14pt/1.3 PrintSarabun,"TH Sarabun New",sans-serif}
+ #pr{display:block;color:#000;background:#fff;font:12pt/1.3 PrintSarabun,"TH Sarabun New",sans-serif}
  #pr h1{font-size:16pt;line-height:1.2;margin:0 0 2pt}#pr h2{font-size:16pt;margin:10pt 0 6pt}
- #pr .ph{font-size:14pt;color:#333;margin-bottom:8pt}
+ #pr .ph{font-size:12pt;color:#333;margin-bottom:8pt}
  #pr table{width:100%;border-collapse:collapse}
  #pr .pf td{padding:3pt 0;width:50%}
  #pr .ln{display:inline-block;width:60%;border-bottom:1px dotted #000}
- #pr .pt th,#pr .pt td{border:1px solid #555;padding:2pt 5pt;vertical-align:top;font-size:14pt}
- #pr .pt th{background:#eee}
- #pr .pt small{font-size:14pt;color:#333}
+ #pr .pt th,#pr .pt td{border:1px solid #555;padding:2pt 5pt;vertical-align:top;font-size:12pt}
+ #pr .pt th,#pr .pt td:first-child{background:#f2f2f2;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pr .pt td:first-child{text-align:center}
+ #pr .pt small{font-size:12pt;color:#333}
  #pr .r{text-align:right;white-space:nowrap}
  #pr tr{break-inside:avoid}
- #pr .pn{font-size:14pt;margin:8pt 0 0;padding-left:16pt}
+ #pr .pn{font-size:12pt;margin:6pt 0 0}
+ #pr .pe{font-size:10pt;font-style:italic;text-align:right;margin:6pt 0 0}
  #pr .sg{margin-top:36pt}#pr .sg td{text-align:center;width:50%;padding-top:10pt;vertical-align:top}
 }
 @media(max-width:520px){.st{grid-template-columns:minmax(0,1fr)}.sp{flex-direction:row;justify-content:space-between;align-items:center;padding-left:34px}}
@@ -1032,7 +1034,7 @@ function pkPrint(){
   (rows.length?'<table class="pt"><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
   '</tbody><tfoot><tr><td colspan="5" class="r"><b>ยอดรวมประมาณการ</b></td><td class="r"><b>'+(A||B?fmtR(A,B):'-')+'</b></td></tr></tfoot></table>':'<p>ยังไม่ได้เลือกขั้นตอน</p>')+
-  '<ul class="pn">'+(lab?'<li>ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</li>':'')+(unk?'<li>ขั้นตอนที่ไม่ระบุราคาในประกาศ ไม่ได้รวมในยอด</li>':'')+'<li>ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</li></ul>'+
+  (lab?'<div class="pn">ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</div>':'')+(unk?'<div class="pn">ขั้นตอนที่ไม่ระบุราคาในประกาศ ไม่ได้รวมในยอด</div>':'')+'<div class="pe">ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</div>'+
   '<table class="sg"><tr><td>ลงชื่อ '+line+'<br>('+esc(DENTIST)+')<br>ทันตแพทย์</td><td>ลงชื่อ '+line+'<br>ผู้ป่วย / ผู้แทน</td></tr></table>';
   const go=()=>{try{window.print()}catch(e){}};
   try{Promise.race([Promise.all(['16pt PrintSarabun','bold 16pt PrintSarabun'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).then(go,go)}catch(e){go()}
