@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ · ค้นหาราคาหัตถการทันตกรรม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b1f);--ink:light-dark(#10242a,#e8f1f2);--mut:light-dark(#5a6e73,#9fb3b7);--band:light-dark(#0b5563,#0a3d47);--line:light-dark(#dce6e8,#24393f);--acc:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--band);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;padding:16px}
+.card{width:100%;max-width:400px;background:var(--bg);border-radius:16px;padding:28px 24px}
+h1{font-size:26px;line-height:1.15;margin:0 0 4px}
+p{margin:0 0 20px;color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid var(--acc);outline-offset:1px}
+button{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#err{color:#d6372b;font-size:14px;margin-top:12px;min-height:1.5em}
+</style>
+</head>
+<body>
+<form class="card" id="f">
+ <h1>เข้าสู่ระบบ</h1>
+ <p>ค้นหาราคาหัตถการทันตกรรม พ.ศ. 2568</p>
+ <label for="u">ชื่อผู้ใช้</label>
+ <input id="u" autocomplete="username" required>
+ <label for="pw">รหัสผ่าน</label>
+ <input id="pw" type="password" autocomplete="current-password" required>
+ <button type="submit">เข้าสู่ระบบ</button>
+ <div id="err" role="alert"></div>
+</form>
+<script>
+{
+// เก็บเป็นค่า SHA-256 ของ "ชื่อผู้ใช้:รหัสผ่าน" ไม่มีรหัสจริงในไฟล์
+const H='e029b24e34490740fddfe218eef736978fd52ba943cf3d4db615b0bbfe80e48b';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+try{if(sessionStorage.getItem('auth')===H)location.replace('prices.html')}catch(e){}
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const h=await sha(document.getElementById('u').value.trim()+':'+document.getElementById('pw').value);
+  if(h===H){try{sessionStorage.setItem('auth',H)}catch(e){}location.replace('prices.html')}
+  else{document.getElementById('err').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';document.getElementById('pw').value=''}
+});
+}
+</script>
+</body>
+</html>
