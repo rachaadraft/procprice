@@ -129,8 +129,8 @@ body.hastot{padding-bottom:calc(var(--toth,96px) + 16px)}
  #pr .pt{table-layout:fixed;width:100%}
  #pr .pt col.c1{width:6%}#pr .pt col.c3{width:16%}#pr .pt col.c4{width:12%}#pr .pt col.c5{width:10%}#pr .pt col.c6{width:12%}
  #pr .pt td{overflow-wrap:anywhere}
- #pr table.pf{width:80%}
- #pr .pf td{padding:3pt 0}#pr .pf td:first-child{width:36%;padding-right:12pt}#pr .pf td.full{padding-right:0}
+ #pr table.pf{width:68%}#pr .pf tr.nw td{white-space:nowrap}
+ #pr .pf td{padding:3pt 0}#pr .pf td:first-child{width:50%;padding-right:12pt}#pr .pf td.full{padding-right:0}
  #pr .ln{display:inline-block;width:60%;border-bottom:1px dotted #000}
  #pr .fl{display:flex;align-items:baseline;gap:4pt}#pr .lf{flex:1;border-bottom:1px dotted #000;min-width:0;align-self:stretch;margin-bottom:.32em}
  #pr .pt th,#pr .pt td{border:1px solid #555;padding:2pt 5pt;vertical-align:top;font-size:12pt}
@@ -1055,7 +1055,7 @@ function pkPrint(){
   const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
   const line='<span class="ln"></span>';
   $('pr').innerHTML='<h1>ใบประเมินค่าใช้จ่ายทันตกรรม</h1><div class="ph">อ้างอิงอัตราค่าบริการทันตกรรมสำหรับประชาชนทั่วไป พ.ศ. 2568 โรงพยาบาลมหาวิทยาลัยเทคโนโลยีสุรนารี</div>'+
-  '<table class="pf"><tr><td>'+fld('ชื่อผู้ป่วย',ptName)+'</td><td>'+fld('HN',ptHN)+'</td></tr><tr><td colspan="2" class="full">'+fld('หัตถการ',ptTooth)+'</td></tr><tr><td>แพทย์เจ้าของไข้: <b>'+esc(DENTIST)+'</b></td><td>วันที่: <b>'+esc(today)+'</b></td></tr></table>'+
+  '<table class="pf"><tr><td>'+fld('ชื่อผู้ป่วย',ptName)+'</td><td>'+fld('HN',ptHN)+'</td></tr><tr><td colspan="2" class="full">'+fld('หัตถการ',ptTooth)+'</td></tr><tr class="nw"><td>แพทย์เจ้าของไข้: <b>'+esc(DENTIST)+'</b></td><td>วันที่: <b>'+esc(today)+'</b></td></tr></table>'+
   '<h2>'+esc(p.n)+(pkVar?' — '+esc(pkVar):'')+'</h2>'+
   (rows.length?'<table class="pt"><colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
