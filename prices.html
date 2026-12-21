@@ -164,7 +164,7 @@ body.hastot{padding-bottom:calc(var(--toth,96px) + 16px)}
 @font-face{font-family:PrintSarabun;src:url(fonts/THSarabunNew-Bold.ttf) format('truetype');font-weight:700;font-style:normal}
 @font-face{font-family:PrintSarabun;src:url(fonts/THSarabunNew-Italic.ttf) format('truetype');font-weight:400;font-style:italic}
 @font-face{font-family:PrintSarabun;src:url(fonts/THSarabunNew-BoldItalic.ttf) format('truetype');font-weight:700;font-style:italic}
-.mpw{display:inline-flex;align-items:center;gap:4px}
+.mpw{display:inline-flex;align-items:center;gap:4px}.lp{width:150px}.lp::placeholder{font-weight:500}
 .mp{width:120px;min-height:40px;padding:6px 8px;border:1.5px solid var(--acc);border-radius:8px;font:inherit;font-size:16px;font-weight:700;text-align:right;background:var(--bg);color:var(--ink)}
 .pti{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:8px 0 4px}
 .pti .ptw{grid-column:1/-1}
@@ -1005,6 +1005,8 @@ const K={};D[1].rows.forEach(r=>{K[r.key]=r});
 const LABTXT='คิดตามจริง', RECALL_KEY='2';
 const pr=s=>{if(!s)return null;const t=s.replace(/,/g,'');const m=t.match(/^(\d+)(?:-(\d+))?$/);return m?[+m[1],+(m[2]||m[1])]:null};
 const fmt=n=>n.toLocaleString('en-US');
+// ราคาแลปโดยประมาณ: กรอกเลขเดียว (3000) หรือเป็นช่วง (3000-5000) ได้ ถ้าว่างหรือไม่ใช่ตัวเลข = คิดตามจริง
+const labRange=t=>{if(!t)return null;const x=String(t).replace(/[,\s]|บาท/g,'').replace(/–|—|~|ถึง/g,'-');const m=x.match(/^(\d+)(?:-(\d+))?$/);if(!m)return null;let a=+m[1],b=+(m[2]||m[1]);if(a>b)[a,b]=[b,a];return b>0?[a,b]:null};
 const fmtR=(a,b)=>a===b?fmt(a):fmt(a)+'–'+fmt(b);
 const norm=s=>typeof s==='string'?{k:s}:s;
 function stepsOf(p,v){return (p.v?p.v[v]:p.s).concat(p.more||[]).map(norm)}
@@ -1016,7 +1018,7 @@ function pkKeyText(p){let ks=[];const all=p.v?Object.values(p.v).flat().concat(p
 PK.forEach(p=>p.t=pkKeyText(p));
 function itemLine(k){const r=K[k];return r}
 function priceTag(r){if(!r)return '';if(!r.price)return '<span class="na">ไม่ระบุ</span>';return esc(r.price)+(/[ก-๙A-Za-z]/.test(r.price)?'':' <small>บาท</small>')+(r.old?'<div class="tag">ราคาเดิม (ไม่มีราคาใหม่)</div>':'')}
-function initSel(p){pkSel={};stepsOf(p,pkVar).forEach((s,i)=>{if(s.one)pkSel[i]={on:!s.x,opt:0,q:1,mp:0};else pkSel[i]={on:!s.x,q:1,mp:0}})}
+function initSel(p){pkSel={};stepsOf(p,pkVar).forEach((s,i)=>{if(s.one)pkSel[i]={on:!s.x,opt:0,q:1,mp:0,lp:''};else pkSel[i]={on:!s.x,q:1,mp:0,lp:''}})}
 function drawPkList(){
   const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const list=PK.filter(p=>(!cat||p.g===cat)&&terms.every(t=>p.t.includes(t)));
@@ -1039,7 +1041,7 @@ function drawPkDetail(){
   h+='<div class="tools"><button class="mini" id="selMain">เลือกขั้นตอนหลัก</button><button class="mini" id="selNone">ล้างที่เลือก</button><button class="mini prb" id="prt">พิมพ์ / PDF</button></div><div class="pti"><label>ชื่อผู้ป่วย<input id="ptn" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptName)+'"></label><label>HN<input id="pth" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptHN)+'"></label><label class="ptw">หัตถการ<input id="ptt" autocomplete="off" placeholder="ไม่กรอกก็ได้" value="'+esc(ptTooth)+'"></label></div><ol class="steps">';
   st.forEach((s,i)=>{
     const sel=pkSel[i];let body='',price='',ks=[],unit=s.q;
-    if(s.lab){body='<b>ค่าแลปทันตกรรม</b><small>คิดตามใบแจ้งแลป (DT201)</small>';price='<span class="na">'+LABTXT+'</span>';if(sel.on)lab=true}
+    if(s.lab){body='<b>ค่าแลปทันตกรรม</b><small>คิดตามใบแจ้งแลป (DT201) · ใส่ราคาโดยประมาณได้ เช่น 3000 หรือ 3000-5000</small>';price='<span class="mpw"><input class="mp lp" data-i="'+i+'" type="text" inputmode="text" autocomplete="off" placeholder="'+LABTXT+'" aria-label="ราคาค่าแลปโดยประมาณ (ถ้าไม่กรอก คิดตามจริง)" value="'+esc(sel.lp||'')+'"> <small>บาท</small></span>';if(sel.on)lab=true}
     else if(s.recall){const r=K[RECALL_KEY];body='<b>Recall / ติดตามผล</b><small>ค่าตรวจ · ข้อ '+esc(r.no)+' · '+esc(r.code)+' '+esc(r.name)+'</small>';price=priceTag(r);ks=[RECALL_KEY];unit=unit||'ครั้ง'}
     else if(s.one){const o=s.o[sel.opt];unit=o.q;ks=optKeys(o);
       body='<b>'+esc(s.one)+'</b><select class="osel" data-i="'+i+'" aria-label="'+esc(s.one)+'">'+s.o.map((o,j)=>{const v=optPrice(o);return '<option value="'+j+'"'+(j===sel.opt?' selected':'')+'>'+esc(optName(o))+(v?' — '+fmtR(v[0],v[1])+' บาท':'')+'</option>'}).join('')+'</select><small>'+codeLine(ks)+'</small>';
@@ -1056,15 +1058,15 @@ function drawPkDetail(){
 }
 function pkTotH(){try{document.body.style.setProperty('--toth',$('tot').offsetHeight+'px')}catch(e){}}
 function pkTot(){
-  const st=stepsOf(PK[pkOpen],pkVar);let tA=0,tB=0,lab=false,miss=0,n=0;
+  const st=stepsOf(PK[pkOpen],pkVar);let tA=0,tB=0,lab=false,labEst=false,miss=0,n=0;
   st.forEach((s,i)=>{const sel=pkSel[i];if(!sel.on)return;n++;
-    if(s.lab){lab=true;return}
+    if(s.lab){const lr=labRange(sel.lp);if(lr){tA+=lr[0];tB+=lr[1];labEst=true}else lab=true;return}
     const ks=s.recall?[RECALL_KEY]:s.one?optKeys(s.o[sel.opt]):[s.k];
     let a=0,b=0,ok=true;ks.forEach(k=>{const v=pr(K[k].price);if(v){a+=v[0];b+=v[1]}else ok=false});
     if(ok){tA+=a*sel.q;tB+=b*sel.q}else if(sel.mp>0){tA+=sel.mp*sel.q;tB+=sel.mp*sel.q}else miss++});
   $('totv').textContent=n?(tA||tB?fmtR(tA,tB)+' บาท':'—'):'ยังไม่ได้เลือกขั้นตอน';
   setTimeout(pkTotH,0);
-  $('totn').textContent=n?'เลือก '+n+' ขั้นตอน'+(lab?' · + ค่าแลปตามจริง':'')+(miss?' · ยังไม่ได้กรอกราคา '+miss+' ขั้นตอน':''):'';
+  $('totn').textContent=n?'เลือก '+n+' ขั้นตอน'+(lab?' · + ค่าแลปตามจริง':'')+(labEst&&!lab?' · รวมค่าแลปโดยประมาณ':'')+(miss?' · ยังไม่ได้กรอกราคา '+miss+' ขั้นตอน':''):'';
 }
 function drawPk(){$('tot').hidden=true;document.body.classList.remove('hastot');if(pkOpen===null)drawPkList();else drawPkDetail()}
 function openPk(i){pkOpen=i;const p=PK[i];pkVar=p.v?Object.keys(p.v)[0]:'';initSel(p);drawPk();scrollTo({top:$('cats').offsetTop-8})}
@@ -1083,7 +1085,7 @@ $('list').addEventListener('change',e=>{
   if(t.type==='checkbox'){pkSel[t.dataset.i].on=t.checked;drawPk()}
   else if(t.classList.contains('osel')){const s=pkSel[t.dataset.i];s.opt=+t.value;s.q=1;s.mp=0;s.on=true;drawPk()}
 });
-$('list').addEventListener('input',e=>{const t=e.target;if(t.id==='ptn'){ptName=t.value;return}if(t.id==='pth'){ptHN=t.value;return}if(t.id==='ptt'){ptTooth=t.value;return}if(sec!=='3'||!t.classList.contains('mp'))return;const v=Math.max(0,Math.round(+t.value||0));pkSel[t.dataset.i].mp=v;pkTot()});
+$('list').addEventListener('input',e=>{const t=e.target;if(t.id==='ptn'){ptName=t.value;return}if(t.id==='pth'){ptHN=t.value;return}if(t.id==='ptt'){ptTooth=t.value;return}if(sec==='3'&&t.classList.contains('lp')){pkSel[t.dataset.i].lp=t.value;pkTot();return}if(sec!=='3'||!t.classList.contains('mp'))return;const v=Math.max(0,Math.round(+t.value||0));pkSel[t.dataset.i].mp=v;pkTot()});
 // ===== พิมพ์ใบประเมินค่าใช้จ่าย =====
 const DENTIST='อ.ทพ.รฌาดล ถือพุทธ';
 let ptName='',ptHN='',ptTooth='';
@@ -1091,7 +1093,9 @@ const fld=(l,v)=>v.trim()?esc(l)+': <b>'+esc(v.trim())+'</b>':'<div class="fl"><
 function pkPrintRows(){
   const p=PK[pkOpen],st=stepsOf(p,pkVar),out=[];
   st.forEach((s,i)=>{const sel=pkSel[i];if(!sel.on)return;
-    if(s.lab){out.push({n:'ค่าแลปทันตกรรม',d:'คิดตามใบแจ้งแลป',ref:'DT201',u:'คิดตามจริง',q:'',t:'คิดตามจริง',v:null});return}
+    if(s.lab){const lr=labRange(sel.lp);
+      if(lr)out.push({n:'ค่าแลปทันตกรรม',d:'ราคาโดยประมาณ คิดตามใบแจ้งแลป',ref:'DT201',u:fmtR(lr[0],lr[1]),q:'',t:fmtR(lr[0],lr[1]),v:lr,labEst:1});
+      else out.push({n:'ค่าแลปทันตกรรม',d:'คิดตามใบแจ้งแลป',ref:'DT201',u:'คิดตามจริง',q:'',t:'คิดตามจริง',v:null});return}
     let ks,n,d='',unit=s.q;
     if(s.recall){ks=[RECALL_KEY];n='Recall / ติดตามผล (ค่าตรวจ)';unit=unit||'ครั้ง'}
     else if(s.one){const o=s.o[sel.opt];ks=optKeys(o);unit=o.q;n=s.one;d=optName(o)}
@@ -1106,7 +1110,7 @@ function pkPrintRows(){
 }
 function pkPrint(){
   const p=PK[pkOpen],rows=pkPrintRows();
-  let A=0,B=0,lab=false,unk=false;rows.forEach(r=>{if(r.v){A+=r.v[0];B+=r.v[1]}else if(r.t==='คิดตามจริง')lab=true;else unk=true});
+  let A=0,B=0,lab=false,labEst=false,unk=false;rows.forEach(r=>{if(r.labEst)labEst=true;if(r.v){A+=r.v[0];B+=r.v[1]}else if(r.t==='คิดตามจริง')lab=true;else unk=true});
   const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
   const line='<span class="ln"></span>';
   $('pr').innerHTML='<h1>ใบประเมินค่าใช้จ่ายทันตกรรม</h1><div class="ph">อ้างอิงอัตราค่าบริการทันตกรรมสำหรับประชาชนทั่วไป พ.ศ. 2568 โรงพยาบาลมหาวิทยาลัยเทคโนโลยีสุรนารี</div>'+
@@ -1115,7 +1119,7 @@ function pkPrint(){
   (rows.length?'<table class="pt"><colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><thead><tr><th>#</th><th>รายการ</th><th>อ้างอิง</th><th>ราคา/หน่วย</th><th>จำนวน</th><th>รวม (บาท)</th></tr></thead><tbody>'+
   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.n)+'</b>'+(r.d?'<br><small>'+esc(r.d)+'</small>':'')+(r.old?'<br><small>* ราคาเดิม (ไม่มีราคาใหม่)</small>':'')+'</td><td>'+esc(r.ref)+'</td><td class="r">'+esc(r.u)+'</td><td class="r">'+esc(r.q)+'</td><td class="r">'+esc(r.t)+'</td></tr>').join('')+
   '</tbody><tfoot><tr><td colspan="5" class="r"><b>ยอดรวมประมาณการ</b></td><td class="r"><b>'+(A||B?fmtR(A,B):'-')+'</b></td></tr></tfoot></table>':'<p>ยังไม่ได้เลือกขั้นตอน</p>')+
-  (lab?'<div class="pe">ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</div>':'')+'<div class="pe">ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</div><div class="pe">ไม่รวมค่าบริการเรียกเก็บจากโรงพยาบาล กรณีเข้ารับบริการในคลินิกบริการนอกเวลา 150 บาท ต่อครั้ง</div>'+
+  (lab?'<div class="pe">ยังไม่รวมค่าแลปทันตกรรม ซึ่งคิดตามจริง</div>':'')+(labEst?'<div class="pe">ค่าแลปทันตกรรมเป็นราคาโดยประมาณ ค่าใช้จ่ายจริงคิดตามใบแจ้งแลป</div>':'')+'<div class="pe">ยอดนี้เป็นการประเมินเบื้องต้น ค่าใช้จ่ายจริงอาจเปลี่ยนตามการรักษา</div><div class="pe">ไม่รวมค่าบริการเรียกเก็บจากโรงพยาบาล กรณีเข้ารับบริการในคลินิกบริการนอกเวลา 150 บาท ต่อครั้ง</div>'+
   '<table class="sg"><tr><td>ลงชื่อ '+line+'<br>('+esc(DENTIST)+')<br>ทันตแพทย์</td><td>ลงชื่อ '+line+'<br>ผู้ป่วย / ผู้แทน</td></tr></table>';
   const go=()=>{try{window.print()}catch(e){}};
   try{Promise.race([Promise.all(['16pt PrintSarabun','bold 16pt PrintSarabun'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).then(go,go)}catch(e){go()}
